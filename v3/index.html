@@ -1151,6 +1151,8 @@ Object.assign(TR.es,{"Només es poden agafar les fitxes lliures: sense res a sob
 Object.assign(TR.en,{"Només es poden agafar les fitxes lliures: sense res a sobre i amb un costat buit.": "Only free tiles can be picked: nothing on top and one side empty.", "Ara la parella de la fitxa del faristol: ja és lliure!": "The rack tile’s pair is free now!", "Pas {0} de 4. {1}": "Step {0} of 4. {1}", "Refrany": "Proverb", "Refrany d’{0} paraula": "Proverb of {0} word", "Refrany de {0} paraules": "Proverb of {0} words", "{0} lletra destapada": "{0} letter uncovered", "{0} lletres destapades": "{0} letters uncovered", "de {0}": "of {0}", "Paraula {0}: {1}": "Word {0}: {1}", "forat": "blank", "Nova lletra: {0}": "New letter: {0}", "Noves lletres: {0}": "New letters: {0}", "Pausa i faristol canvien de costat": "Pause and rack swap sides", "Pausa i reserva canvien de costat": "Pause and rack swap sides"});
 Object.assign(TR.es,{"La propera: en superar el nivell {0}": "La siguiente: al superar el nivel {0}", "Supera el nivell {0}": "Supera el nivel {0}", "Primera partida": "Primera partida"});
 Object.assign(TR.en,{"La propera: en superar el nivell {0}": "Next: beat level {0}", "Supera el nivell {0}": "Beat level {0}", "Primera partida": "First game"});
+Object.assign(TR.es,{"Es renova automàticament i es pot cancel·lar en qualsevol moment a la botiga (App Store o Google Play).": "Se renueva automáticamente y se puede cancelar en cualquier momento en la tienda (App Store o Google Play).", "El Plus mensual i l’anual es renoven automàticament i es poden cancel·lar en qualsevol moment a la botiga (App Store o Google Play). El passi del dia és un pagament únic: no és cap subscripció i no es renova.": "El Plus mensual y el anual se renuevan automáticamente y se pueden cancelar en cualquier momento en la tienda (App Store o Google Play). El pase del día es un pago único: no es una suscripción y no se renueva.", "Gestionar la subscripció": "Gestionar la suscripción", "Condicions d’ús": "Condiciones de uso", "Privacitat": "Privacidad"});
+Object.assign(TR.en,{"Es renova automàticament i es pot cancel·lar en qualsevol moment a la botiga (App Store o Google Play).": "It renews automatically and can be cancelled at any time in the store (App Store or Google Play).", "El Plus mensual i l’anual es renoven automàticament i es poden cancel·lar en qualsevol moment a la botiga (App Store o Google Play). El passi del dia és un pagament únic: no és cap subscripció i no es renova.": "Monthly and annual Plus renew automatically and can be cancelled at any time in the store (App Store or Google Play). The day pass is a one-off payment: it is not a subscription and does not renew.", "Gestionar la subscripció": "Manage subscription", "Condicions d’ús": "Terms of use", "Privacitat": "Privacy"});
 Object.assign(TR.es,{"Més":"Más","Més opcions":"Más opciones","Has gastat els intents d’avui.":"Has gastado los intentos de hoy."});Object.assign(TR.en,{"Més":"More","Més opcions":"More options","Has gastat els intents d’avui.":"You’ve used today’s tries."});Object.assign(TR.en,{"Veure un vídeo i jugar un altre cop":"Watch a video and play again","Passi del dia o subscripció":"Day pass or subscription","Passar al dia següent":"Wait until tomorrow","Vídeo (simulat)":"Video (simulated)","Prototip: aquí hi aniria un vídeo curt. En acabar, guanyes un intent més.":"Prototype: a short video would play here. When it ends, you get one more try.","Un intent més guanyat":"One more try earned","Has gastat els intents d’avui. Pots mirar un vídeo per jugar un altre cop, seguir amb el passi del dia o Plus, jugar una partida tranquil·la (sense puntuar) o passar al dia següent.":"You’ve used today’s tries. Watch a video to play again, continue with the day pass or Plus, play a calm game (unscored) or wait until tomorrow."});
 Object.assign(TR.en,{"Tria el teu avatar":"Choose your avatar","Fer servir la inicial del nom":"Use the initial of your name","Canviar el nom":"Change name","Desar":"Save","Nom desat":"Name saved"});
 Object.assign(TR.en,{"La Castanyada": "Chestnut Festival", "Nadal": "Christmas", "Sant Jordi": "Saint George's Day", "Sant Joan": "Midsummer", "Festa: {0}": "Festival: {0}", "Medalla aconseguida! Les fitxes de la festa continuen a la partida diària.": "Medal earned! Festival tiles stay in the daily game.", "La partida diària porta fitxes de la festa. Juga-la {0} dies per la medalla.": "The daily game has festival tiles. Play it on {0} days for the medal.", "Festes": "Festivals", "Medalles de festa": "Festival medals", "Aconsegueix {0} medalles de festa": "Earn {0} festival medals", "Aconsegueix una medalla de festa": "Earn a festival medal", "Marc del perfil: {0}": "Profile frame: {0}", "Encara sense marc de perfil": "No profile frame yet", "{0} amb {1} trofeus": "{0} at {1} trophies", "Tens el millor marc!": "You have the best frame!", "Festa simulada: {0}": "Simulated festival: {0}", "Sense festa simulada": "No simulated festival", "Prototip: festa simulada · {0}": "Prototype: simulated festival · {0}", "Prototip: simular una festa": "Prototype: simulate a festival"});
@@ -1671,6 +1673,8 @@ function startGame(mode, theme, seedStr, title, sub, nPairs=28, level=0){
 function restartSame(){ const g=S.game, a=g.attempts+1; S.noIntro=true; startGame(g.mode,g.theme,g.seedStr,g.title,g.sub,g.nPairs,g.level); S.game.attempts=a; if(g.mode==='daily'){ S.dailyAtt=a; S.dailyFailed=null; } updateHUD(); }
 const present = () => S.game.tiles.filter(t=>!t.gone);
 const elapsed = () => { const g=S.game; return Math.max(0,((g.pauseAt||Date.now())-g.start-g.paused)/1000); };
+const hintsAsked = g => (g.hints||0)+(g.freeHintsUsed||0); // P1: també les pistes regalades (no sumen temps)
+const mistakes = g => (g.errors||0)+(g.misses||0); // P1: una sola definició d'error: fitxes mal deixades + respostes equivocades
 const total = () => { const g=S.game; return Math.max(0, elapsed()+g.attempts*120+g.penalty+(g.hintPen||0)-g.bonus); };
 const symOf = sel => sel.k==='b' ? S.game.tiles[sel.id].s : S.game.reserve[sel.i].s;
 function hasMove(){ const g=S.game, set=present(); const syms=set.filter(t=>isFree(t,set)).map(t=>t.s).concat(g.reserve.filter(Boolean).map(r=>r.s));
@@ -1719,7 +1723,7 @@ document.addEventListener('pointerdown',()=>{ if(handNow===null||handOff===handN
 function hint(){ const g=S.game; if(!g||g.over||g.busy||g.pauseAt) return; let p=findPair(), park=null;
   if(!p){ park=findParkHint(); document.querySelectorAll('.slot').forEach(el=>{ if(park&&+el.dataset.s!==park.slot) return; el.classList.remove('hintslot'); void el.offsetWidth; el.classList.add('hintslot'); });
     if(!park){ toast(g.reserve.some(r=>!r)?L('Apartar una fitxa ara et deixaria sense jugades: millor barreja les fitxes'):L('El faristol és ple: desfés l’última fitxa o barreja'),3000); return; } p=[{k:'b',id:park.t.id}]; }
-  if(g.mode!=='calma'){ if(S.freeHints>0){ S.freeHints--; starsSave(); toast('🎁 '+L('Pista gratis: no suma temps')); } else { g.hintPen=(g.hintPen||0)+HINT_PEN; g.hints=(g.hints||0)+1; } } g.sel=null; updateTiles(); updateReserve();
+  if(g.mode!=='calma'){ if(S.freeHints>0){ S.freeHints--; starsSave(); g.freeHintsUsed=(g.freeHintsUsed||0)+1; toast('🎁 '+L('Pista gratis: no suma temps')); } else { g.hintPen=(g.hintPen||0)+HINT_PEN; g.hints=(g.hints||0)+1; } } g.sel=null; updateTiles(); updateReserve();
   const note=g.song.n[g.pairs%g.song.n.length];
   p.forEach((x,k)=>{ const el=elOf(x); if(!el) return; el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint'); voice(note+(k?7:0),k*.3,.16); voice(note+(k?7:0),.9+k*.3,.1); }); clearTimeout(clearHint.t); clearHint.t=setTimeout(clearHint,3000);
   if(park){ toast(L('Aparta aquesta fitxa al faristol.'),3000); parkHand(park.t.id); } else toast(g.mode==='calma'?L('Pista'):L('Pista: +{0} s',HINT_PEN)); updateHUD(); }
@@ -1943,7 +1947,7 @@ function flyLetter(from, li, delay){ const to=letterXY(li); if(!to||reduced){ re
 function checkState(){ const g=S.game; if(g.over) return;
   if(present().length===0 && g.reserve.every(v=>!v)){ g.over=true; g.won=true; g.pauseAt=Date.now(); if(g.mode==='level'&&g.level===S.unlocked){ S.unlocked=g.level+1; g.newUnlock=true; const ns=SENEFES.find(x=>x.req===g.level); if(ns) g.newSen=ns.k; } return celebrate(); }
   if(g.reserve.every(Boolean) && !hasMove()){ g.over=true; g.pauseAt=Date.now(); if(g.mode==='daily') S.dailyFailed='blocked'; chargeFail(g); setTimeout(()=>{ click(220,.08); S.sheet='blocked'; renderSheet(); },450); } }
-async function celebrate(){ const g=S.game; chTrack('win',{hints:g.hints||0, time:elapsed(), mode:g.mode}); await wait(250); if(S.game!==g) return; const bd=document.querySelector('.board'); if(bd) bd.classList.add('won'); const cw=document.createElement('div'); cw.className='celebword'; cw.innerHTML='<span>'+esc(L('Tauler net!'))+'</span>'; $('#phone').appendChild(cw);
+async function celebrate(){ const g=S.game; chTrack('win',{hints:hintsAsked(g), time:elapsed(), mode:g.mode}); await wait(250); if(S.game!==g) return; const bd=document.querySelector('.board'); if(bd) bd.classList.add('won'); const cw=document.createElement('div'); cw.className='celebword'; cw.innerHTML='<span>'+esc(L('Tauler net!'))+'</span>'; $('#phone').appendChild(cw);
   await wait(200); if(S.game!==g){ cw.remove(); return; } petals(); try{ playSong(g.song); }catch(e){}
   await Promise.race([wait(1250), new Promise(r=>{ cw.onclick=r; })]); cw.remove(); if(S.game!==g||S.tab!=='joc'||S.sheet==='solve'||S.sheet==='win') return;
   if(g.solved){ S.sheet='win'; renderSheet(); } else { S.sheet='solve'; S.solveMsg='final'; renderSheet(); } } // M5: la tranquil·la també acaba amb el full del refrany
@@ -2029,7 +2033,7 @@ function ajustosSheet(){ return `<h2 style="margin-top:0">${L('Ajustos')}</h2><d
     <button class="btn secondary" style="margin-top:10px" onclick="S.sheet='weekly';renderSheet()">${L('Prototip: veure el resum setmanal')}</button>
     <button class="btn secondary" style="margin-top:10px" onclick="toggleSample()">${L('Prototip: dades d’exemple')}: ${SAMPLE()?'✓':'✗'}</button>
     <button class="btn secondary" style="margin-top:10px" onclick="S.unlocked=GROUPS.length*10+1;toast('${L('Prototip: tots els nivells desbloquejats')}')">${L('Prototip: desbloquejar tots els nivells')}</button></div>
-  </details>
+  ${legalLinks()}</details>
   <div class="stack"><button class="btn secondary" onclick="closeSheet()">${L('Tancar')}</button></div>`; }
 function cfgSheet(){ return `<h2 style="margin-top:0">${L('Ajustos')}</h2>${settingsHTML('quick')}
     <div class="stack"><button class="btn secondary" onclick="resume()">${L('Tornar a la partida')}</button></div>`; }
@@ -2091,11 +2095,11 @@ S.st = (()=>{ try{ const v=JSON.parse(localStorage.getItem('melodia-v3-st')); if
 function stSave(){ try{ localStorage.setItem('melodia-v3-st', JSON.stringify(S.st)); }catch(e){} }
 // Registre de partides (les últimes 500): és el que fan servir les estadístiques completes
 function stLogPush(won){ const g=S.game; if(!g||g.demo) return; let made=g.nPairs; if(!won){ try{ made=Math.max(0,g.nPairs-Math.round(present().length/2)); }catch(e){ made=0; } }
-  (S.st.log=S.st.log||[]).push({ts:Date.now(), mode:g.mode, won:!!won, el:Math.round(elapsed()), t:Math.round(total()), pairs:g.nPairs, made, hints:g.hints||0, misses:g.misses||0, sh:g.shuffled?1:0, phr:g.solved?1:0, lvl:g.level||0});
+  (S.st.log=S.st.log||[]).push({ts:Date.now(), mode:g.mode, won:!!won, el:Math.round(elapsed()), t:Math.floor(total()), pairs:g.nPairs, made, hints:hintsAsked(g), misses:g.misses||0, sh:g.shuffled?1:0, phr:g.solved?1:0, lvl:g.level||0});
   S.st.log=S.st.log.slice(-500); }
-function stCount(won){ stLogPush(won); if(won) evCount(); if(won&&S.game&&S.game.mode==='level'){ const g=S.game, n=gameStars(g); if(n>(S.stars[g.level]||0)){ S.stars[g.level]=n; starsSave(); } } const g=S.game, st=S.st; dayMark(won ? ((g.hints||g.errors||g.shuffled||g.misses||g.demo)?'pl':'or') : 'br'); st.played++; st.modes[g.mode]=(st.modes[g.mode]||0)+1;
-  if(won){ st.won++; if(!g.hints) st.nohint++; if(g.solved) st.phr++;
-    if(g.mode!=='calma'){ const t=Math.max(1,Math.round(total())); st.times.push(t); st.times=st.times.slice(-10); st.best=st.best==null?t:Math.min(st.best,t); } }
+function stCount(won){ stLogPush(won); if(won) evCount(); if(won&&S.game&&S.game.mode==='level'){ const g=S.game, n=gameStars(g); if(n>(S.stars[g.level]||0)){ S.stars[g.level]=n; starsSave(); } } const g=S.game, st=S.st; dayMark(won ? ((hintsAsked(g)||mistakes(g)||g.shuffled||g.demo)?'pl':'or') : 'br'); st.played++; st.modes[g.mode]=(st.modes[g.mode]||0)+1;
+  if(won){ st.won++; if(!hintsAsked(g)) st.nohint++; if(g.solved) st.phr++;
+    if(g.mode!=='calma'){ const t=Math.max(1,Math.floor(total())); st.times.push(t); st.times=st.times.slice(-10); st.best=st.best==null?t:Math.min(st.best,t); } }
   stSave(); }
 const ST_COL = {daily:'#4A72C4', level:'#D69A2E', calma:'#3A9A7A', repte:'#C65A3C'}; // validada: daltonisme i lluminositat
 
@@ -2342,7 +2346,7 @@ S.freeHints=(()=>{ try{ return +localStorage.getItem('melodia-v3-pistes')||0; }c
 function starsSave(){ try{ localStorage.setItem('melodia-v3-estrelles',JSON.stringify(S.stars)); localStorage.setItem('melodia-v3-pistes',S.freeHints); }catch(e){} }
 const levelStars=n=>S.stars[n]||(n<S.unlocked?1:0);
 const starsHTML=(n,cls='')=>`<span class="stars ${cls}" aria-label="${L('{0} de 3 estrelles',n)}">${[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}</span>`;
-function gameStars(g){ return 1+(g.hints?0:1)+(g.misses||g.attempts?0:1); }
+function gameStars(g){ return 1+(hintsAsked(g)?0:1)+(mistakes(g)||g.attempts?0:1); }
 // ---- Sorpreses: de tant en tant, en guanyar, un premi petit que es pot fer servir ----
 function pickSurprise(g){ if(g.surprise!==undefined) return g.surprise; if(g.tuto||Math.random()>.28){ g.surprise=null; return null; }
   const opts=['hint']; if(!S.plus&&!S.pass) opts.push('retry'); g.surprise=opts[Math.floor(Math.random()*opts.length)];
@@ -2779,6 +2783,7 @@ const PLAN_N={any:'Plus anual',mes:'Plus mensual',regal:'Plus de regal'}, PLAN_P
 function plusNextDate(){ const st=new Date(S.plusSince||Date.now()), step=S.plusPlan==='mes'?1:12, d=new Date(st); let k=0;
   do{ k++; d.setTime(+st); d.setMonth(st.getMonth()+step*k); } while(S.plusPlan!=='regal'&&d<=new Date()); return d; }
 const fmtDate=d=>d.toLocaleDateString(LANG==='en'?'en-GB':LANG==='es'?'es-ES':'ca-ES',{day:'numeric',month:'long',year:'numeric'});
+function legalLinks(){ const b=baseURL(), u=n=>new URL(n,b).toString(); return `<p class="fine legal" style="text-align:center;margin:6px 0"><a href="${u('privacitat.html')}" target="_blank" rel="noopener">${L('Privacitat')}</a> · <a href="${u('condicions.html')}" target="_blank" rel="noopener">${L('Condicions d’ús')}</a></p>`; }
 function planHTML(){ if(!S.plus) return `<ul class="strec"><li><span>${APP_NAME} Plus</span><b>${L('No')}</b></li></ul>
     <div class="stack" style="margin-top:10px"><button class="btn gold" onclick="S.sheet='pay';renderSheet()">${L('Veure Melodia Plus')}</button></div>`;
   const plan=S.plusPlan||'any', dt=fmtDate(plusNextDate()), gift=plan==='regal';
@@ -2788,6 +2793,7 @@ function planHTML(){ if(!S.plus) return `<ul class="strec"><li><span>${APP_NAME}
     ${gift?`<p class="stnote">${L('És un regal: no es renova ni es cobra res.')}</p>`
       :S.plusCancel?`<p class="plannote">${L('Has cancel·lat el pla: no es renovarà. Fins al {0} continues tenint Plus.',dt)}</p><div class="stack"><button class="btn secondary" onclick="S.plusCancel=false;renderSheet();render();toast(L('Renovació reactivada (simulat)'))">${L('Reactivar la renovació')}</button></div>`
       :`<div class="stack" style="margin-top:10px"><button class="btn secondary" onclick="S.sheet='plancancel';renderSheet()">${L('Cancel·lar el pla')}</button></div>`}
+    ${gift?'':`<div class="stack" style="margin-top:8px"><a class="btn secondary" style="text-align:center;text-decoration:none" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">${L('Gestionar la subscripció')}</a></div>`}
     <div class="stack" style="margin-top:8px"><button class="btn secondary" onclick="S.sheet='gift';renderSheet()">🎁 ${L('Regalar Plus a algú')}</button></div>`; }
 function planSheets(){
   if(S.sheet==='acplan') return `<h2 style="margin-top:0">${L('La teva subscripció')}</h2>${planHTML()}<div class="stack" style="margin-top:8px"><button class="btn secondary" onclick="S.sheet=null;renderSheet()">${L('Tancar')}</button></div>`;
@@ -2900,7 +2906,7 @@ function vSheet(){ const g=S.game;
     <p class="muted" style="text-align:center">${S.plusWhy==='stats'?L('Evolució del temps, activitat de cada dia, quan i com jugues, rècords i molt més.'):L('Amb Plus pots crear totes les lligues que vulguis i convidar-hi la teva gent. Els convidats hi entren gratis.')}</p>
     <div class="stack"><button id="murAnual" class="btn gold" onclick="tryPlus()"><b>${L('Plus anual')} · ${L('29,99 €')}</b><br><small>${L('Surt a 2,50 € al mes')}</small></button>
     <button id="murMensual" class="btn secondary" onclick="tryPlus('mes')">${L('Plus mensual')} · ${L('4,99 €/mes')}</button></div>
-    <p class="fine" style="text-align:center">${L('Es renova automàticament i es pot cancel·lar en qualsevol moment des de Perfil.')}<br><b>${L('Prototip: no es fa cap cobrament.')}</b></p>
+    <p class="fine" style="text-align:center">${L('Es renova automàticament i es pot cancel·lar en qualsevol moment a la botiga (App Store o Google Play).')}<br><b>${L('Prototip: no es fa cap cobrament.')}</b></p>${legalLinks()}
     <p style="text-align:center;margin:4px 0"><button id="murRestaurar" class="linkbtn" style="font-size:var(--fs-cap)" onclick="toast(L('Compres restaurades (simulat)'))">${L('Restaurar compres')}</button> · <button class="linkbtn" style="font-size:var(--fs-cap)" onclick="S.sheet='pay';renderSheet()">${L('Veure tots els preus')}</button></p>
     <div class="stack"><button class="btn secondary" onclick="S.plusNext=null;S.sheet=null;renderSheet()">${L('Ara no')}</button></div>`);
   if(S.sheet==='gift') return sheetWrap(`<h2 style="margin-top:0">🎁 ${L('Regala Melodia Plus')}</h2>
@@ -3015,7 +3021,7 @@ function vSheet(){ const g=S.game;
     <button class="offer" onclick="S.sheet='gift';renderSheet()"><span><b>🎁 ${L('Regalar Plus a algú')}</b><small>${L('Un any sencer per a un familiar')}</small></span><span class="price">${L('29,99 €')}</span></button>
     ${outOf?`<button class="btn secondary" onclick="quit()">${L('Ara no, torno demà')}</button>`:`<button class="btn secondary" onclick="S.sheet=null;renderSheet()">${L('Ara no')}</button>`}
     <p style="text-align:center;margin:0"><button id="payRestaurar" class="linkbtn" style="font-size:var(--fs-cap)" onclick="toast(L('Compres restaurades (simulat)'))">${L('Restaurar compres')}</button></p></div>
-    <p class="fine">${L('El Plus mensual i l’anual es renoven automàticament i es poden cancel·lar en qualsevol moment des de Perfil. El passi del dia és un pagament únic: no és cap subscripció i no es renova.')}<br><b>${L('Prototip: no es fa cap cobrament.')}</b></p>`); }
+    <p class="fine">${L('El Plus mensual i l’anual es renoven automàticament i es poden cancel·lar en qualsevol moment a la botiga (App Store o Google Play). El passi del dia és un pagament únic: no és cap subscripció i no es renova.')}<br><b>${L('Prototip: no es fa cap cobrament.')}</b></p>${legalLinks()}`); }
   if(S.sheet==='solve'&&(S.solveMsg==='opts'||S.solveMsg==='optbad')){ const fin=g.won, hid=hiddenCount(), {head}=phraseHalf(g.phrase), os=finishOpts(), wr=g.finWrong||[];
     return sheetWrap(`<h2 style="margin-top:0">${L('Acaba el refrany')}</h2>
       <p class="fhead">«${esc(head)} …»</p>
@@ -3041,7 +3047,7 @@ function vSheet(){ const g=S.game;
       <div class="stack"><button class="btn primary" onclick="S.game=null;S.sheet=null;playDaily()">${L('Jugar la partida d’avui')}</button><button class="btn secondary" onclick="S.sheet=null;go('avui')">${L('Tornar a l’inici')}</button></div>`); }
   if(S.sheet==='win'){ if(!g.ptsDone){ g.ptsDone=true; g.ptsEarned=(g.won&&!g.tuto)?g.nPairs+PTS_WIN+(g.solved?PTS_PHRASE+((g.bought||0)===0?PTS_NOBUY:0):0):0; S.pts+=g.ptsEarned; S.ptsE+=g.ptsEarned; ptsSave(); }
     const tot=total(); if(!g._finTr){ g._finTr=1; if(g.won&&!g.tuto&&!g.demo) chTrack('final',{mode:g.mode,time:tot}); } // el repte de temps compta el temps final
-    const pos=g.mode==='daily'&&SAMPLE()?Math.max(1,Math.round(tot/22)):0; // E1: sense servidor no hi ha posició real; només amb les dades d'exemple
+    const pos=g.mode==='daily'&&SAMPLE()?Math.max(1,Math.floor(tot/22)):0; // E1: sense servidor no hi ha posició real; només amb les dades d'exemple
     if(g.mode==='daily') S.dailyDone={time:tot,pos};
     const pen=g.attempts*120+g.penalty+(g.hintPen||0), bApp=Math.min(g.bonus||0, elapsed()+pen);
     const tline=(g.mode==='calma'||(bApp<=0&&pen<=0))?'':(()=>{ // R2: una sola suma en ordre
@@ -3068,7 +3074,7 @@ function vSheet(){ const g=S.game;
         return `<p class="rline weak">🔥 ${ms?L('Fita! {0} dies seguits',n):n===1?L('Comença la teva ratxa!'):L('Ratxa: {0} dies',n)} · ${ms?L('Guarda-la: demà, un tauler nou.'):L('Torna demà per mantenir-la.')}</p>`; })()}
       ${rp!==null?`<div class="vs"><div class="${rp<=0?'win':''}"><small>${L('Tu')}</small><b>${fmt(tot)}</b></div><div class="${rp>0?'win':''}"><small>${L('Qui t’ha reptat')}</small><b>${fmt(S.challenge.t)}</b></div></div>
         <p style="font-weight:700;margin:4px 0">${rp<0?L('Per {0}. Ara li toca a l’altra persona.',fmt(-rp)):rp===0?L('Ni un segon de diferència.'):L('T’ha guanyat per {0}. Torna-li el repte!',fmt(rp))}</p>`:''}
-      ${g.mode==='level'?(()=>{ const n=gameStars(g); return `<div class="winstars">${starsHTML(n,'big')}<small>${[L('Superat'),g.hints?null:L('sense pistes'),g.misses||g.attempts?null:L('sense errors')].filter(Boolean).join(' · ')}</small></div>`; })():''}
+      ${g.mode==='level'?(()=>{ const n=gameStars(g); return `<div class="winstars">${starsHTML(n,'big')}<small>${[L('Superat'),hintsAsked(g)?null:L('sense pistes'),mistakes(g)||g.attempts?null:L('sense errors')].filter(Boolean).join(' · ')}</small></div>`; })():''}
       ${g.mode!=='calma'?(()=>{ const sp=pickSurprise(g); if(!sp) return ''; return `<div class="surprise"><span class="gift" aria-hidden="true">🎁</span><div><b>${L('Sorpresa!')}</b><small>${sp==='hint'?L('Una pista gratis per a la propera partida.'):L('Un intent de regal més per avui.')}</small></div></div>`; })():''}
       ${g.newSen?(x=>`<button class="newsen" onclick="S.senView='${x.k}';S.sheet='rajola';renderSheet()"><i style="background-image:${senURL(x)}"></i><span><small>${L('Nova rajola!')}</small><b>${esc(L(x.n))}</b></span><span class="chev" aria-hidden="true">›</span></button>`)(SENEFES.find(x=>x.k===g.newSen)):''}</div>
       <div class="stack">${next}</div>
@@ -3080,7 +3086,7 @@ function renderSheet(){ $('#sheet').innerHTML = S.sheet ? vSheet() : ''; if((S.s
   const cu=$('#countup'); if(cu){ const to=+cu.dataset.to, t0=performance.now(), d=reduced?1:1200;
     const tick=now=>{ const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); cu.textContent=fmt(to*e); if(k<1) requestAnimationFrame(tick); else { bell(14,0,.15,1.6); bell(21,.1,.12,1.6); bell(26,.2,.12,2.2);} };
     requestAnimationFrame(tick); } }
-function shareGrid(){ const g=S.game, n=Math.min(5,Math.ceil(elapsed()/60)); return '🟩'.repeat(Math.max(1,6-n))+'🟨'.repeat(Math.min(5,n))+(g.attempts?' '+'🟥'.repeat(g.attempts):'')+(g.hints?' '+'💡'.repeat(Math.min(5,g.hints)):'')+(g.songAns&&g.songAns===g.song?' 🎵':''); }
+function shareGrid(){ const g=S.game, n=Math.min(5,Math.ceil(elapsed()/60)); return '🟩'.repeat(Math.max(1,6-n))+'🟨'.repeat(Math.min(5,n))+(g.attempts?' '+'🟥'.repeat(g.attempts):'')+(hintsAsked(g)?' '+'💡'.repeat(Math.min(5,hintsAsked(g))):'')+(g.songAns&&g.songAns===g.song?' 🎵':''); }
 
 // ================= repte: el mateix tauler per a una altra persona =================
 const LINK_KEYS=['repte','tema','p','t','lang','prova','regal','de','msg','familia','lliga','tipus'];
@@ -3089,12 +3095,14 @@ function baseURL(){ const u=new URL(location.href.split('#')[0]); LINK_KEYS.forE
 function resultText(){ const g=S.game, mask=new Set(g.solveMask||[]), d=new Date();
   const head = g.mode==='daily' ? APP_NAME+' · '+d.toLocaleDateString(LANG==='en'?'en-GB':LANG==='es'?'es-ES':'ca-ES',{day:'numeric',month:'long'}) : g.mode==='level' ? APP_NAME+' · '+L('Nivell {0}',g.level) : APP_NAME;
   const words=[]; let cur=''; [...g.phrase].forEach((ch,i)=>{ if(ch===' '){ if(cur) words.push(cur); cur=''; } else if(isLetter(ch)) cur+= g.solved&&mask.has(i)?'🟩':'⬜'; }); if(cur) words.push(cur);
-  const lines=[head, '⏱ '+fmt(total())+(g.hints?' · 💡 '+g.hints:'')+(g.misses?' · ✋ '+g.misses:'')+(!g.hints&&!g.misses?' · '+L('net'):'')];
+  const lines=[head, '⏱ '+fmt(total())+(hintsAsked(g)?' · 💡 '+hintsAsked(g):'')+(mistakes(g)?' · ✋ '+mistakes(g):'')+(!hintsAsked(g)&&!mistakes(g)?' · '+L('net'):'')];
   if(g.mode!=='calma') lines.push(words.join(' '));
   if(g.solved&&mask.size) lines.push(Lp(mask.size,'Refrany endevinat amb {0} lletra amagada','Refrany endevinat amb {0} lletres amagades'));
   if(g.mode==='daily'&&S.dailyDone&&S.dailyDone.pos>0) lines.push('🏆 '+L('Posició {0} a la meva comarca',S.dailyDone.pos));
   return lines.join('\n'); }
-function shareResult(){ const url=baseURL(); shareLink(resultText()+'\n'+L('Hi jugues?'), url.toString()); }
+// P3: el mateix enllaç públic a tot el que es comparteix: el del repte si el tauler es pot reproduir i, si no, l'adreça de la web
+function shareUrl(){ const g=S.game; return g&&g.seedStr&&/^[\w-]{1,40}$/.test(g.seedStr)&&g.mode!=='calma'&&THEMES[g.theme]&&g.nPairs>=12&&g.nPairs<=40 ? challengeURL() : baseURL().toString(); }
+function shareResult(){ shareLink(resultText()+'\n'+L('Hi jugues?'), shareUrl()); }
 async function shareLink(txt, url){ if(navigator.share){ try{ await navigator.share({title:APP_NAME, text:txt, url}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
   try{ await navigator.clipboard.writeText(txt+'\n'+url); toast(L('Enllaç copiat: enganxa’l on vulguis')); }catch(e){ toast(L('No s’ha pogut copiar')); } }
 function sendGift(){ const de=($('#gFrom').value||'').trim().slice(0,30), msg=($('#gMsg').value||'').trim().slice(0,140), u=baseURL();
@@ -3201,7 +3209,7 @@ let postalJob=0;
 async function drawPostal(){ const g=S.game, job=++postalJob, img=$('#postalImg'); if(!img) return;
   try{ const cv=await postalCanvas(); if(job!==postalJob||S.game!==g) return; img.src=cv.toDataURL('image/jpeg',.88); img.classList.add('in');
     cv.toBlob(b=>{ if(job===postalJob) S.postalBlob=b; },'image/jpeg',.9); }catch(e){ console.warn(e); } }
-function sendPostal(){ const b=S.postalBlob, url=challengeURL(), txt=L('La meva postal d’avui a Melodia. Em guanyes?');
+function sendPostal(){ const b=S.postalBlob, url=shareUrl(), txt=L('La meva postal d’avui a Melodia. Em guanyes?');
   const file = b && new File([b],'melodia-postal.jpg',{type:'image/jpeg'});
   if(file && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file], text:txt+'\n'+url}).catch(()=>{}); return; }
   if(b){ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='melodia-postal.jpg'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
