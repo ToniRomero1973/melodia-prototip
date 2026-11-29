@@ -1162,6 +1162,7 @@ Object.assign(TR.en,{"Crear duels és de Plus": "Creating duels is a Plus featur
 Object.assign(TR.es,{"Més":"Más","Més opcions":"Más opciones","Has gastat els intents d’avui.":"Has gastado los intentos de hoy."});Object.assign(TR.en,{"Més":"More","Més opcions":"More options","Has gastat els intents d’avui.":"You’ve used today’s tries."});Object.assign(TR.en,{"Veure un vídeo i jugar un altre cop":"Watch a video and play again","Passi del dia o subscripció":"Day pass or subscription","Passar al dia següent":"Wait until tomorrow","Vídeo (simulat)":"Video (simulated)","Prototip: aquí hi aniria un vídeo curt. En acabar, guanyes un intent més.":"Prototype: a short video would play here. When it ends, you get one more try.","Un intent més guanyat":"One more try earned","Has gastat els intents d’avui. Pots mirar un vídeo per jugar un altre cop, seguir amb el passi del dia o Plus, jugar una partida tranquil·la (sense puntuar) o passar al dia següent.":"You’ve used today’s tries. Watch a video to play again, continue with the day pass or Plus, play a calm game (unscored) or wait until tomorrow."});
 Object.assign(TR.en,{"Tria el teu avatar":"Choose your avatar","Fer servir la inicial del nom":"Use the initial of your name","Canviar el nom":"Change name","Desar":"Save","Nom desat":"Name saved"});
 Object.assign(TR.en,{"La Castanyada": "Chestnut Festival", "Nadal": "Christmas", "Sant Jordi": "Saint George's Day", "Sant Joan": "Midsummer", "Festa: {0}": "Festival: {0}", "Medalla aconseguida! Les fitxes de la festa continuen a la partida diària.": "Medal earned! Festival tiles stay in the daily game.", "La partida diària porta fitxes de la festa. Juga-la {0} dies per la medalla.": "The daily game has festival tiles. Play it on {0} days for the medal.", "Festes": "Festivals", "Medalles de festa": "Festival medals", "Aconsegueix {0} medalles de festa": "Earn {0} festival medals", "Aconsegueix una medalla de festa": "Earn a festival medal", "Marc del perfil: {0}": "Profile frame: {0}", "Encara sense marc de perfil": "No profile frame yet", "{0} amb {1} trofeus": "{0} at {1} trophies", "Tens el millor marc!": "You have the best frame!", "Festa simulada: {0}": "Simulated festival: {0}", "Sense festa simulada": "No simulated festival", "Prototip: festa simulada · {0}": "Prototype: simulated festival · {0}", "Prototip: simular una festa": "Prototype: simulate a festival"});
+Object.assign(TR.es,{"La teva gent":"Tu gente","buit":"vacío","Pagament únic, sense subscripció · tornar a provar sense límit durant 24 hores":"Pago único, sin suscripción · volver a probar sin límite durante 24 horas"});Object.assign(TR.en,{"La teva gent":"Your people","buit":"blank","Pagament únic, sense subscripció · tornar a provar sense límit durant 24 hores":"One-time payment, no subscription · retry as often as you like for 24 hours"});
 // L('text català', a0, a1…): text traduït amb {0}, {1}… substituïts
 // Nom de la marca: un sol lloc. Als textos traduïbles s'escriu «Melodia» i es canvia en mostrar-lo.
 const APP_NAME='Melodia'; try{ document.title=APP_NAME; }catch(e){}
@@ -1761,7 +1762,7 @@ function phraseSpeech(solved){ const g=S.game, chars=[...g.phrase], words=[]; le
   const pend=g._pend||new Set(), shown=i=>g.revealed.has(i)&&!pend.has(i), letters=chars.map((c,i)=>isLetter(c)?i:-1).filter(i=>i>=0), n=letters.filter(shown).length;
   const head=Lp(words.length,'Refrany d’{0} paraula','Refrany de {0} paraules')+', '+Lp(n,'{0} lletra destapada','{0} lletres destapades')+' '+L('de {0}',letters.length)+'.';
   return head+' '+words.map((wd,k)=>{ const ls=wd.filter(i=>isLetter(chars[i])); // D1: la puntuació no és una lletra
-    const what=ls.filter(shown).length===0 ? Lp(ls.length,'{0} lletra','{0} lletres')+', '+L('cap destapada') : ls.map(i=>shown(i)?chars[i].toUpperCase():L('forat')).join(', ');
+    const what=ls.filter(shown).length===0 ? Lp(ls.length,'{0} lletra','{0} lletres')+', '+L('cap destapada') : ls.map(i=>shown(i)?chars[i].toUpperCase():L('buit')).join(', ');
     return L('Paraula {0}: {1}',k+1,what); }).join('. ')+'.'; }
 function refreshPhraseLabel(){ const g=S.game; if(!g) return; const t=phraseSpeech(); document.querySelectorAll('#phrase,#sheet .preview').forEach(e=>e.setAttribute('aria-label',t)); }
 function announceLetter(i){ const g=S.game; if(!g||g.tuto||g.solved||g.over) return; (g._ann=g._ann||[]).push(g.phrase[i].toUpperCase()); clearTimeout(g._annT);
@@ -2525,7 +2526,7 @@ function vNivells(){
       <div class="lvlist">${cells}</div></div>${tabsBar()}`; }
   const curG=Math.min(GROUPS.length-1,Math.floor((S.unlocked-1)/10)), cg=GROUPS[curG], curN=Math.min(S.unlocked,GROUPS.length*10);
   const hero=`<div class="jhero" style="${heroBg(cg.theme)}"><small>${L('Capítol {0} de {1}',curG+1,GROUPS.length)}</small><h2>${cg.name}</h2><p>${cg.desc}</p>
-      <div class="jnew"><div class="nrow">${nchips(levelNew(curN).slice(0,5))}</div></div>
+      <div class="jnew"><div class="nrow" aria-hidden="true">${nchips(levelNew(curN).slice(0,5))}</div></div>
       <div class="jmeta">${isBoss(curN)?`<span class="boss">⭐ ${L('Nivell final del capítol')}</span>`:''}<span>${L('{0} parelles',levelPairs(curN))} · ${L(DIFFN[levelDiff(curN)-1])}</span></div>
       <button class="btn" onclick="startLevel(${curN})">${L('Juga el nivell {0}',curN)}</button></div>`;
   // M6: el capítol actual és al capçal (no es repeteix); el següent, com a targeta; la resta, medallons en una fila
@@ -2557,7 +2558,7 @@ const lgEm=l=>l.pub?LG_PUB[l.pub][0]:LG_TYPES[l.type].em;
 const lgName=l=>l.pub==='comarca'&&S.comarca?S.comarca:l.pub?L(LG_PUB[l.pub][1]):l.name;
 const visLeagues=()=>S.leagues.filter(l=>PUBLIC_RANKINGS_LIVE||!l.pub);
 const curLeague=()=>{ const v=visLeagues(); return v.find(l=>l.id===S.lbScope)||v[0]; };
-const rankName=()=>PUBLIC_RANKINGS_LIVE?L('Classificació'):L('Amb la teva gent');
+const rankName=()=>PUBLIC_RANKINGS_LIVE?L('Classificació'):L('La teva gent');
 function setComarca(c){ S.comarca=c; try{ localStorage.setItem('melodia-v3-comarca',c); }catch(e){} render(); }
 function perNote(){ return S.lbPeriod==='Diari'?L('Temps + 2 min per intent perdut. Dades d’exemple.'):S.lbPeriod==='Setmanal'?L('Temps mitjà de les partides d’aquesta setmana. Dades d’exemple.'):L('Temps mitjà de les partides d’aquest mes. Dades d’exemple.'); }
 function vClass(){ const per=['Diari','Setmanal','Mensual'], lg=curLeague();
@@ -2811,7 +2812,7 @@ function planHTML(){ if(!S.plus) return `<ul class="strec"><li><span>${APP_NAME}
       :S.plusCancel?`<p class="plannote">${L('Has cancel·lat el pla: no es renovarà. Fins al {0} continues tenint Plus.',dt)}</p><div class="stack"><button class="btn secondary" onclick="S.plusCancel=false;renderSheet();render();toast(L('Renovació reactivada (simulat)'))">${L('Reactivar la renovació')}</button></div>`
       :`<div class="stack" style="margin-top:10px"><button class="btn secondary" onclick="S.sheet='plancancel';renderSheet()">${L('Cancel·lar el pla')}</button></div>`}
     ${gift?'':`<div class="stack" style="margin-top:8px"><a class="btn secondary" style="text-align:center;text-decoration:none" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">${L('Gestionar la subscripció')}</a></div>`}
-    <div class="stack" style="margin-top:8px"><button class="btn secondary" onclick="S.sheet='gift';renderSheet()">🎁 ${L('Regalar Plus a algú')}</button></div>`; }
+    <div class="stack" style="margin-top:8px"><button class="btn secondary" onclick="S.sheet='gift';renderSheet()"><span aria-hidden="true">🎁</span> ${L('Regalar Plus a algú')}</button></div>`; }
 function planSheets(){
   if(S.sheet==='acplan') return `<h2 style="margin-top:0">${L('La teva subscripció')}</h2>${planHTML()}<div class="stack" style="margin-top:8px"><button class="btn secondary" onclick="S.sheet=null;renderSheet()">${L('Tancar')}</button></div>`;
   if(S.sheet==='plancancel'){ const dt=fmtDate(plusNextDate()); return `<h2 style="margin-top:0">${L('Cancel·lar Melodia Plus?')}</h2>
@@ -2859,7 +2860,7 @@ function vPerfil(){
   ${statsEntry()}
   ${senCard(true)}
   ${S.plus?'':`  <div class="card"><div class="row"><div><b>${APP_NAME} Plus</b><p class="muted" style="font-size:var(--fs-body)">${S.plus?L('Actiu. Pots cancel·lar quan vulguis.'):L('Ara jugues amb la versió gratuïta.')}</p></div><button class="btn secondary" style="width:auto" onclick="S.sheet='pay';renderSheet()">${S.plus?L('Gestionar'):L('Veure')}</button></div>${plusList()}
-    <p class="codeline" style="margin:8px 0 0"><button class="linkbtn" onclick="S.sheet='gift';renderSheet()">🎁 ${L('Regalar Plus')}</button> · <button class="linkbtn" onclick="toast('${L('Compres restaurades (simulat)')}')">${L('Restaurar compres')}</button> · <span class="muted">${S.acct?L('Les compres van lligades al teu compte'):L('Sense compte, el progrés només es guarda en aquest mòbil')}</span></p></div>`}
+    <p class="codeline" style="margin:8px 0 0"><button class="linkbtn" onclick="S.sheet='gift';renderSheet()"><span aria-hidden="true">🎁</span> ${L('Regalar Plus')}</button> · <button class="linkbtn" onclick="toast('${L('Compres restaurades (simulat)')}')">${L('Restaurar compres')}</button> · <span class="muted">${S.acct?L('Les compres van lligades al teu compte'):L('Sense compte, el progrés només es guarda en aquest mòbil')}</span></p></div>`}
   ${provaCard()}
   <p class="fine">${L('Prototip de disseny · Melodia')}</p></div>${tabsBar()}`; }
 
@@ -2930,7 +2931,7 @@ function vSheet(){ const g=S.game;
     <p class="fine" style="text-align:center">${L('Es renova automàticament i es pot cancel·lar en qualsevol moment a la botiga (App Store o Google Play).')}<br><b>${L('Prototip: no es fa cap cobrament.')}</b></p>${legalLinks()}
     <p style="text-align:center;margin:4px 0"><button id="murRestaurar" class="linkbtn" style="font-size:var(--fs-cap)" onclick="toast(L('Compres restaurades (simulat)'))">${L('Restaurar compres')}</button> · <button class="linkbtn" style="font-size:var(--fs-cap)" onclick="S.sheet='pay';renderSheet()">${L('Veure tots els preus')}</button></p>
     <div class="stack"><button class="btn secondary" onclick="S.plusNext=null;S.sheet=null;renderSheet()">${L('Ara no')}</button></div>`);
-  if(S.sheet==='gift') return sheetWrap(`<h2 style="margin-top:0">🎁 ${L('Regala Melodia Plus')}</h2>
+  if(S.sheet==='gift') return sheetWrap(`<h2 style="margin-top:0"><span aria-hidden="true">🎁</span> ${L('Regala Melodia Plus')}</h2>
     <p class="muted">${L('Un any amb intents il·limitats, lligues i arxiu. Li enviaràs un enllaç i el regal quedarà activat al seu mòbil.')}</p>
     <label class="fld">${L('De part de')}<input id="gFrom" maxlength="30" placeholder="${L('El teu nom')}"></label>
     <label class="fld">${L('Missatge')}<textarea id="gMsg" maxlength="140" rows="3">${L('Perquè juguis cada dia una estona. Una abraçada!')}</textarea></label>
@@ -3037,10 +3038,10 @@ function vSheet(){ const g=S.game;
       <div class="stack"><button class="btn primary" onclick="S.sheet='rajoles';renderSheet()">${L('Veure totes les rajoles')}</button><button class="btn secondary" onclick="closeSheet()">${senFromWin()?L('Tornar a la partida'):L('Tancar')}</button></div>`); }
   if(S.sheet==='pay'){ const outOf=!!(S.tab==='joc'&&S.game&&S.game.over&&!S.game.won); return sheetWrap(`<h2 style="margin-top:0">${outOf?L('Segueix jugant avui'):'⭐ '+APP_NAME+' Plus'}</h2>${S.plus?'':`<div class="paybox"><b>⭐ ${L('Melodia Plus inclou')}</b>${plusList()}</div>`}
     <div class="stack">
-    <button class="offer" onclick="buy('pass')"><span><b>${L('Passi del dia')}</b><small>${L('Pagament únic, sense subscripció · intents il·limitats durant 24 hores')}</small></span><span class="price">${L('0,99 €')}</span></button>
+    <button class="offer" onclick="buy('pass')"><span><b>${L('Passi del dia')}</b><small>${L('Pagament únic, sense subscripció · tornar a provar sense límit durant 24 hores')}</small></span><span class="price">${L('0,99 €')}</span></button>
     <button class="offer best" onclick="buy('plus')"><span><span class="pill" style="font-size:var(--fs-cap)">${L('Millor preu')}</span><br><b>${L('Plus anual')}</b><small>${L('Surt a 2,50 € al mes')}</small></span><span class="price">${L('29,99 €')}</span></button>
     <button class="offer" onclick="buy('plusm')"><span><b>${L('Plus mensual')}</b></span><span class="price">${L('4,99 €/mes')}</span></button>
-    <button class="offer" onclick="S.sheet='gift';renderSheet()"><span><b>🎁 ${L('Regalar Plus a algú')}</b><small>${L('Un any sencer per a un familiar')}</small></span><span class="price">${L('29,99 €')}</span></button>
+    <button class="offer" onclick="S.sheet='gift';renderSheet()"><span><b><span aria-hidden="true">🎁</span> ${L('Regalar Plus a algú')}</b><small>${L('Un any sencer per a un familiar')}</small></span><span class="price">${L('29,99 €')}</span></button>
     ${outOf?`<button class="btn secondary" onclick="quit()">${L('Ara no, torno demà')}</button>`:`<button class="btn secondary" onclick="S.sheet=null;renderSheet()">${L('Ara no')}</button>`}
     <p style="text-align:center;margin:0"><button id="payRestaurar" class="linkbtn" style="font-size:var(--fs-cap)" onclick="toast(L('Compres restaurades (simulat)'))">${L('Restaurar compres')}</button></p></div>
     <p class="fine">${L('El Plus mensual i l’anual es renoven automàticament i es poden cancel·lar en qualsevol moment a la botiga (App Store o Google Play). El passi del dia és un pagament únic: no és cap subscripció i no es renova.')}<br><b>${L('Prototip: no es fa cap cobrament.')}</b></p>${legalLinks()}`); }
