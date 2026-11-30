@@ -966,6 +966,13 @@ h1,h2{font-size:var(--fs-head);font-weight:800}
 .dd.avui{border:2.5px solid var(--jade);font-weight:800} .dd.avui:not(.or):not(.pl):not(.br){color:var(--ink)}
 .dd.rest{background:var(--jade-soft);color:var(--ink)} .dd.rest svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .week .dd{--dd:42px} .mcal .dd{--dd:40px;justify-self:center}
+/* 0.40.52: refrany de mida fixa: el plafó sempre fa 2 línies d'alçada; si no hi cap, tot s'encongeix per igual (--ps, mínim .6) */
+.panel{--ps:1}
+.panel .phrase{gap:calc(6px*var(--ps)) calc(14px*var(--ps));min-height:62px;align-content:center;align-items:flex-end}
+.panel .word{gap:0}
+.panel .lc{width:calc(19px*var(--ps));height:calc(28px*var(--ps));margin:0 calc(1.5px*var(--ps));font-size:calc(var(--fs-body)*var(--ps));border-bottom-width:calc(2.5px*var(--ps))}
+.panel .punct{font-size:calc(var(--fs-body)*var(--ps))}
+.panel .solvebtn{min-height:44px;padding:3px 8px;font-size:min(var(--fs-body),calc(var(--fs-body)*1.15))}
 </style>
 <script src="../prova-config.js"></script>
 </head>
@@ -1816,7 +1823,9 @@ function paintClock(){ const g=S.game, c=$('#clock'); if(!c||!g) return; const c
 function revealLetter(i, delay=0){ const g=S.game; g.revealed.add(i); (g._pend=g._pend||new Set()).add(i); setTimeout(()=>{ if(S.game!==g) return; g._pend.delete(i); refreshPhraseLabel(); announceLetter(i); const n=document.querySelector(`#phrase [data-l="${i}"]`); if(!n) return;
     n.textContent=g.phrase[i].toUpperCase(); n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); }, delay); }
 function letterXY(i){ const n=document.querySelector(`#phrase [data-l="${i}"]`); if(!n) return null; const r=rel(n); return {x:r.x+r.w/2, y:r.y+r.h/2}; }
-function fitBoard(){ const wrap=$('#boardwrap'), board=wrap&&wrap.querySelector('.board'); if(!board) return; const ph=$('#phone');
+function fitPhrase(){ const ph=$('#phrase'); if(!ph) return; const pn=ph.parentElement; const rows=()=>{ const ys=new Set(); ph.querySelectorAll('.word').forEach(w=>ys.add(Math.round(w.offsetTop/3))); return ys.size; };
+  let sc=1; pn.style.setProperty('--ps',1); if(ph.clientWidth>0){ while(rows()>2 && sc>0.6){ sc=Math.max(0.6,Math.round((sc-0.02)*100)/100); pn.style.setProperty('--ps',sc); } } }
+function fitBoard(){ fitPhrase(); const wrap=$('#boardwrap'), board=wrap&&wrap.querySelector('.board'); if(!board) return; const ph=$('#phone');
   ph.style.removeProperty('--tw'); ph.style.removeProperty('--th'); ph.style.removeProperty('--sym');
   const base=dims(); base.H=base.W*70/66; const wcs=getComputedStyle(wrap); const aw=wrap.clientWidth-parseFloat(wcs.paddingLeft)-parseFloat(wcs.paddingRight)-4, ah=wrap.clientHeight-parseFloat(wcs.paddingTop)-parseFloat(wcs.paddingBottom)-4;
   const E=extents(S.game.tiles), g2=base.G, ZM=zMaxV(); const fit=Math.min((aw-28-ZM*3-g2*E.cw)/(E.cw*base.W), (ah-32-ZM*4-g2*E.ch)/(E.ch*base.H));
