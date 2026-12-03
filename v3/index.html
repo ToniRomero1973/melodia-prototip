@@ -241,6 +241,11 @@ p{line-height:1.45;margin:6px 0} .muted{color:var(--quiet)}
 .medals{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
 .medal{width:74px;text-align:center;font-size:var(--fs-cap);color:var(--quiet)}
 .medal svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+/* pantalla de la casa (segell de la X, sense nom): negra 0,8 s abans de la d'inici */
+.maker{position:absolute;inset:0;z-index:2001;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
+.maker svg{width:132px;height:132px;animation:makerin .15s both}
+.maker.out{opacity:0}
+@keyframes makerin{from{opacity:0}}
 /* splash */
 .splash{position:absolute;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s}
 .splash .word{font-family:var(--serif);font-size:44px;font-weight:700;color:#F6E7C1;letter-spacing:-.5px;animation:rise .8s .5s both cubic-bezier(.2,.9,.3,1.2)}
@@ -3315,6 +3320,14 @@ function render(){ const ph=$('#phone'); const vkey=S.tab+'|'+S.lvGroup, osc=$('
   renderSheet(); }
 setInterval(()=>{ if(S.tab==='joc'&&S.game&&!S.game.pauseAt) updateHUD(); },500);
 
+// pantalla de la casa: la X de quatre esquerdes (mateixos punts que assets/marca/marca-x.svg de l'app). Sense nom encara.
+const MAKER_SHARDS=[[112,147,376,329,376,455],[112,147,376,455,344,476,180,388],[912,147,648,329,648,455],[912,147,648,455,680,476,844,388],
+  [112,877,376,695,376,569],[112,877,376,569,344,548,180,636],[912,877,648,695,648,569],[912,877,648,569,680,548,844,636]];
+function maker(then){ const d=document.createElement('div'); d.className='maker'; d.setAttribute('aria-hidden','true');
+  d.innerHTML=`<svg viewBox="0 0 1024 1024">${MAKER_SHARDS.map((p,i)=>`<polygon points="${p.join(' ')}" fill="${i%2?'#CFCFCF':'#F7F7F7'}"/>`).join('')}</svg>`;
+  $('#phone').appendChild(d); let gone=false;
+  const go=()=>{ if(gone) return; gone=true; then(); d.classList.add('out'); setTimeout(()=>d.remove(),250); };
+  d.onclick=go; setTimeout(go,550); }
 // splash
 function splash(){ const d=document.createElement('div'); d.className='splash'; const cols=5, rows=9, P=uiPal();
   const seeds=[todaySeed,'a','b','c'].map(x=>rajolaData('splash'+x,P));
@@ -3409,7 +3422,7 @@ gaWrap('readInstr', 'tutorial_complete');
 gaWrap('setLang', 'idioma_canviat', k => ({ a: k }), true);
 try{ const kp=JSON.parse(sessionStorage.getItem('melodia-keep')||'null'); if(kp){ sessionStorage.removeItem('melodia-keep'); const {scroll, solvedIdx, ...rest}=kp; Object.assign(S, rest); S.set={...S.set, ...kp.set}; if(solvedIdx) S.solvedIdx=new Set(solvedIdx); S._keepScroll=scroll||0; } }catch(e){}
 try{ const t=sessionStorage.getItem('melodia-tab'); if(t){ sessionStorage.removeItem('melodia-tab'); if(['avui','nivells','class','perfil'].includes(t)){ S.tab=t; S.skipSplash=true; } } }catch(e){}
-S.links=readLinks(); S.challenge=readChallenge(); render(); provaBar(); if(!S.skipSplash) splash(); cookieBar(); gaLoad();
+S.links=readLinks(); S.challenge=readChallenge(); render(); provaBar(); if(!S.skipSplash) maker(splash); cookieBar(); gaLoad();
 if(S._keepScroll){ const sc=$('#view .screen'); if(sc) sc.scrollTop=S._keepScroll; requestAnimationFrame(()=>{ const s2=$('#view .screen'); if(s2) s2.scrollTop=S._keepScroll; }); }
 { const first = S.links.gift?'regal' : S.links.league?'lgjoin' : S.challenge?'repte' : null;
   if(first){ if(S.skipSplash) setTimeout(()=>{ if(S.tab!=='joc'&&!S.sheet){ S.sheet=first; renderSheet(); } }, 350); else S.firstSheet=first; } }
