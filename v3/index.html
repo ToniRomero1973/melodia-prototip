@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Melodia</title>
+<title>Anur Mahjong</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -241,6 +241,14 @@ p{line-height:1.45;margin:6px 0} .muted{color:var(--quiet)}
 .medals{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
 .medal{width:74px;text-align:center;font-size:var(--fs-cap);color:var(--quiet)}
 .medal svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+/* marca Anur Mahjong (com lib/ui/brand.dart de l'app 0.44.0): pantalla d'inici negra, capçalera d'Avui i segell */
+.bsplash{position:absolute;inset:0;z-index:2001;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .8s cubic-bezier(.65,0,.35,1)}
+.bsplash svg{width:min(100%,440px);height:auto;max-height:100%;animation:makerin .15s both;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.bsplash.still svg{animation:none} .bsplash.out{opacity:0;pointer-events:none} .bsplash.out svg{transform:scale(1.05)}
+.bhead{position:relative;min-height:56px} .bhead .bname{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;color:var(--ink);line-height:0}
+.bpair{width:48px;height:48px;margin-left:-7px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.bjade{color:#1F6F5C} .dark .bjade{color:#6CC4A1} .bchips{display:flex;align-items:center;gap:8px}
+.bseal{width:34px;height:34px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;margin:8px auto 0}
 /* pantalla de la casa (segell de la X, sense nom): negra 0,8 s abans de la d'inici */
 .maker{position:absolute;inset:0;z-index:2001;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
 .maker svg{width:132px;height:132px;animation:makerin .15s both}
@@ -1181,9 +1189,9 @@ Object.assign(TR.en,{"La Castanyada": "Chestnut Festival", "Nadal": "Christmas",
 Object.assign(TR.es,{"La teva gent":"Tu gente","buit":"vacío","Pagament únic, sense subscripció · tornar a provar sense límit durant 24 hores":"Pago único, sin suscripción · volver a probar sin límite durante 24 horas"});Object.assign(TR.en,{"La teva gent":"Your people","buit":"blank","Pagament únic, sense subscripció · tornar a provar sense límit durant 24 hores":"One-time payment, no subscription · retry as often as you like for 24 hours"});
 // L('text català', a0, a1…): text traduït amb {0}, {1}… substituïts
 // Nom de la marca: un sol lloc. Als textos traduïbles s'escriu «Melodia» i es canvia en mostrar-lo.
-const APP_NAME='Melodia'; try{ document.title=APP_NAME; }catch(e){}
+const APP_NAME='Anur Mahjong'; try{ document.title=APP_NAME; }catch(e){}
 const Lp=(n,one,many,...r)=>L(n===1?one:many,n,...r); // R16: singular o plural segons n (el {0} és n)
-const L=(s,...a)=>{ let r=(TR[LANG]&&TR[LANG][s])||s; if(APP_NAME!=='Melodia') r=r.split('Melodia').join(APP_NAME); a.forEach((v,i)=>{ r=r.split('{'+i+'}').join(String(v)); }); return r; };
+const L=(s,...a)=>{ let r=(TR[LANG]&&TR[LANG][s])||s; if(APP_NAME!=='Melodia') r=r.split('Melodia').join(APP_NAME).split('DayJong').join(APP_NAME); a.forEach((v,i)=>{ r=r.split('{'+i+'}').join(String(v)); }); return r; };
 const MONTHS={ca:['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'],
   es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
   en:['January','February','March','April','May','June','July','August','September','October','November','December']}[LANG];
@@ -2444,7 +2452,7 @@ function vAvui(){ const done=S.dailyDone; const wd=today.getDay(); const order=[
   const SI=streakInfo(), mon=addDays(today,-((wd+6)%7)), firstKey=Object.keys(S.days).sort()[0]; const week=order.map((d,i)=>{ const dt=addDays(mon,i), key=iso(dt), isT=key===todaySeed, m=S.days[key], before=firstKey&&key<firstKey, rest=SI.n>=2&&SI.rests.has(key); // P9: els dies d'abans de la primera partida no compten; el descans, només amb una ratxa de 2 dies o més
   return `<div>${before?`<span style="opacity:.35" aria-hidden="true">${dayDot(dt.getDate(),null,false,false)}</span>`:dayDot(dt.getDate(),m,isT,rest,DAYSFULL()[d])}${DAYS[d]}</div>`; }).join('');
   return `<div class="screen">
-  <div class="row"><div class="brand">${APP_NAME}</div>${S.pts>0||Object.keys(S.days).length?`<span class="ptschip" id="ptsChip" role="status" aria-label="${Lp(S.pts,'{0} punt','{0} punts')}">⭐ ${fmtN(S.pts)}</span>`:''}${Object.keys(S.days).length?`<span class="streakchip ${S.days[todaySeed]?'lit':''}" title="${SI.n===1?L('Ratxa: 1 dia'):L('Ratxa: {0} dies',SI.n)}">🔥 ${SI.n}</span>`:''}</div>
+  <div class="row bhead"><button class="bpair bjade" aria-label="${L('Estadístiques')}" onclick="openStats()">${brandPairSVG(34,22,1.8)}</button><div class="bname" role="heading" aria-level="1" aria-label="${APP_NAME}">${brandHeaderSVG()}</div><span class="bchips">${S.pts>0||Object.keys(S.days).length?`<span class="ptschip" id="ptsChip" role="status" aria-label="${Lp(S.pts,'{0} punt','{0} punts')}">⭐ ${fmtN(S.pts)}</span>`:''}${Object.keys(S.days).length?`<span class="streakchip ${S.days[todaySeed]?'lit':''}" title="${SI.n===1?L('Ratxa: 1 dia'):L('Ratxa: {0} dies',SI.n)}">🔥 ${SI.n}</span>`:''}</span></div>
   ${provaHome()}${surveyHome()}${(()=>{ const SI=streakInfo(), h=new Date().getHours(); if(S.days[todaySeed]||SI.n<1||h<18) return '';
     return `<div class="savestreak" role="status"><span aria-hidden="true">🔥</span><div><b>${SI.n===1?L('Encara pots salvar la ratxa d’1 dia'):L('Encara pots salvar la ratxa de {0} dies',SI.n)}</b><small>${L('Juga una partida abans de mitjanit.')}</small></div><button class="btn gold" onclick="playDaily()">${L('Jugar')}</button></div>`; })()}
   <div class="hero herobg">
@@ -2882,7 +2890,7 @@ function vPerfil(){
   ${S.plus?'':`  <div class="card"><div class="row"><div><b>${APP_NAME} Plus</b><p class="muted" style="font-size:var(--fs-body)">${S.plus?L('Actiu. Pots cancel·lar quan vulguis.'):L('Ara jugues amb la versió gratuïta.')}</p></div><button class="btn secondary" style="width:auto" onclick="S.sheet='pay';renderSheet()">${S.plus?L('Gestionar'):L('Veure')}</button></div>${plusList()}
     <p class="codeline" style="margin:8px 0 0"><button class="linkbtn" onclick="S.sheet='gift';renderSheet()"><span aria-hidden="true">🎁</span> ${L('Regalar Plus')}</button> · <button class="linkbtn" onclick="toast('${L('Compres restaurades (simulat)')}')">${L('Restaurar compres')}</button> · <span class="muted">${S.acct?L('Les compres van lligades al teu compte'):L('Sense compte, el progrés només es guarda en aquest mòbil')}</span></p></div>`}
   ${provaCard()}
-  <p class="fine">${L('Prototip de disseny · Melodia')}</p></div>${tabsBar()}`; }
+  <p class="fine">${L('Prototip de disseny · Melodia')}</p><div class="bseal" aria-hidden="true">${brandXSVG(22)}</div></div>${tabsBar()}`; }
 
 // ================= fulls inferiors =================
 
@@ -3320,25 +3328,32 @@ function render(){ const ph=$('#phone'); const vkey=S.tab+'|'+S.lvGroup, osc=$('
   renderSheet(); }
 setInterval(()=>{ if(S.tab==='joc'&&S.game&&!S.game.pauseAt) updateHUD(); },500);
 
-// pantalla de la casa: la X de quatre esquerdes (mateixos punts que assets/marca/marca-x.svg de l'app). Sense nom encara.
+// marca Anur Mahjong (mateixos traços que lib/ui/brand.dart de l'app): la X, MAHJONG, ANUR i «la parella» en jade
 const MAKER_SHARDS=[[112,147,376,329,376,455],[112,147,376,455,344,476,180,388],[912,147,648,329,648,455],[912,147,648,455,680,476,844,388],
   [112,877,376,695,376,569],[112,877,376,569,344,548,180,636],[912,877,648,695,648,569],[912,877,648,569,680,548,844,636]];
-function maker(then){ const d=document.createElement('div'); d.className='maker'; d.setAttribute('aria-hidden','true');
-  d.innerHTML=`<svg viewBox="0 0 1024 1024">${MAKER_SHARDS.map((p,i)=>`<polygon points="${p.join(' ')}" fill="${i%2?'#CFCFCF':'#F7F7F7'}"/>`).join('')}</svg>`;
+const BRAND_NAME='ANUR', BRAND_GAME='MAHJONG';
+const BW={A:60,N:50,U:50,R:55,O:50,M:60,H:50,J:40,G:50};
+const BL={A:'M0 70L30 0L60 70',N:'M0 70L0 0L50 70L50 0',U:'M0 0L0 44A25 25 0 0 0 50 44L50 0',R:'M0 70L0 0L30 0A18 18 0 0 1 30 36L0 36M27 36L55 70',
+  O:'M0 35A25 35 0 1 1 50 35A25 35 0 1 1 0 35',M:'M0 70L0 0L30 50L60 0L60 70',H:'M0 0L0 70M50 0L50 70M0 35L50 35',J:'M40 0L40 50A20 20 0 0 1 0 50',G:'M44.2 12.5A25 35 0 1 0 50 35L28 35'};
+const xShards=k=>MAKER_SHARDS.map((p,i)=>`<polygon points="${p.map(v=>+(v*k).toFixed(2)).join(' ')}" fill="${i%2?'#CFCFCF':'#F7F7F7'}"/>`).join('');
+function bTextW(t,h,gap){ const k=h/70; return [...t].reduce((w,c)=>w+BW[c]*k+gap,-gap); }
+function bWord(t,cx,y,h,gap,col,sw){ const k=h/70; let x=cx-bTextW(t,h,gap)/2, o='';
+  for(const c of t){ o+=`<path transform="translate(${x.toFixed(2)} ${y}) scale(${k.toFixed(4)})" d="${BL[c]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="miter" stroke-linecap="butt"/>`; x+=BW[c]*k+gap; }
+  return o; }
+function bPair(cx,cy,w,h,col,sw){ const k=Math.min(w/34,h/22), ox=cx-17*k, oy=cy-11*k; let o='';
+  for(const tx of [4,19]) o+=`<rect x="${(ox+tx*k).toFixed(2)}" y="${(oy+2.5*k).toFixed(2)}" width="${(11*k).toFixed(2)}" height="${(17*k).toFixed(2)}" rx="${(2.5*k).toFixed(2)}"/><circle cx="${(ox+(tx+5.5)*k).toFixed(2)}" cy="${(oy+11*k).toFixed(2)}" r="${(3*k).toFixed(2)}"/>`;
+  return `<g fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${o}</g>`; }
+const brandXSVG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true">${xShards(s/1024)}</svg>`;
+const brandPairSVG=(w,h,sw)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${bPair(w/2,h/2,w,h,'currentColor',sw)}</svg>`;
+function brandHeaderSVG(){ const wa=bTextW(BRAND_NAME,8,5), wg=bTextW(BRAND_GAME,15,7), W=Math.ceil(Math.max(wa,wg))+4, H=32;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="bjade">${bWord(BRAND_NAME,W/2,1,8,5,'currentColor',6)}</g>${bWord(BRAND_GAME,W/2,16,15,7,'currentColor',7)}</svg>`; }
+function brandLockupSVG(){ return `<svg viewBox="0 0 440 560" role="img" aria-label="${BRAND_NAME} ${BRAND_GAME}"><g transform="translate(145 95)">${xShards(150/1024)}</g>${bWord(BRAND_GAME,220,295,26,13,'#FFFFFF',7)}${bWord(BRAND_NAME,220,352,13,12,'#6CC4A1',6)}${bPair(220,435,78,48,'#6CC4A1',2.6)}</svg>`; }
+// pantalla d'inici: una sola, negra; 2,0 s quieta i 0,8 s de fosa en què la marca creix un 5 %. Tocar-la la salta.
+function brandSplash(){ const d=document.createElement('div'); d.className='bsplash'+(reduced?' still':''); d.innerHTML=brandLockupSVG();
   $('#phone').appendChild(d); let gone=false;
-  const go=()=>{ if(gone) return; gone=true; then(); d.classList.add('out'); setTimeout(()=>d.remove(),250); };
-  d.onclick=go; setTimeout(go,550); }
-// splash
-function splash(){ const d=document.createElement('div'); d.className='splash'; const cols=5, rows=9, P=uiPal();
-  const seeds=[todaySeed,'a','b','c'].map(x=>rajolaData('splash'+x,P));
-  let cells=''; for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const dist=Math.hypot(x-(cols-1)/2,(y-(rows-1)/2)*.8); const k=(x+y)%2?((x*7+y*3)%4):0;
-    cells+=`<i style="background-image:url('${seeds[k]}');animation-delay:${reduced?0:Math.round(dist*85)}ms"></i>`; }
-  d.innerHTML=`<div class="smosaic" style="grid-template-columns:repeat(${cols},1fr)">${cells}</div>
-    <div class="smedal"><span class="sring" style="background-image:url('${seeds[0]}')"></span><div class="word">${APP_NAME}</div><div class="tag">${L('Fitxes i refranys')}</div></div>`;
-  $('#phone').appendChild(d);
-  const close=then=>{ d.classList.add('out'); setTimeout(()=>d.remove(),600);
-    if(then){ then(); return; } if(S.firstSheet&&!S.sheet){ S.sheet=S.firstSheet; renderSheet(); } S.firstSheet=null; };
-  d.onclick=()=>close(); setTimeout(()=>close(), reduced?400:1650); }
+  const go=()=>{ if(gone) return; gone=true; d.classList.add('out');
+    setTimeout(()=>{ d.remove(); if(S.firstSheet&&!S.sheet){ S.sheet=S.firstSheet; renderSheet(); } S.firstSheet=null; },800); };
+  d.onclick=go; setTimeout(go,2000); }
 
 // ================= mode prova amb usuaris =================
 const PROVA_TASKS=["Mira la pantalla d'inici: de què creus que va el joc?", "Juga la partida del dia. Si no saps com, busca «Com es juga».", "Fes servir el faristol (la safata on pots apartar fitxes).", "Intenta endevinar el refrany amagat.", "Quan acabis la partida, mira la postal del dia i prova d'enviar-la.", "Busca la classificació.", "A Perfil, Ajustos: fes les fitxes més grans i canvia els colors.", "Juga un nivell que no sigui el del dia.", "Fes 3 errors expressament (arrossega fitxes damunt d'altres que no són la seva parella) i mira què passa.", "A Classificació, crea una lliga per a la teva gent (família, amics, escola…) i posa-la la primera.", "Busca com regalaries el joc a un familiar (no es cobra res)."];
@@ -3422,7 +3437,7 @@ gaWrap('readInstr', 'tutorial_complete');
 gaWrap('setLang', 'idioma_canviat', k => ({ a: k }), true);
 try{ const kp=JSON.parse(sessionStorage.getItem('melodia-keep')||'null'); if(kp){ sessionStorage.removeItem('melodia-keep'); const {scroll, solvedIdx, ...rest}=kp; Object.assign(S, rest); S.set={...S.set, ...kp.set}; if(solvedIdx) S.solvedIdx=new Set(solvedIdx); S._keepScroll=scroll||0; } }catch(e){}
 try{ const t=sessionStorage.getItem('melodia-tab'); if(t){ sessionStorage.removeItem('melodia-tab'); if(['avui','nivells','class','perfil'].includes(t)){ S.tab=t; S.skipSplash=true; } } }catch(e){}
-S.links=readLinks(); S.challenge=readChallenge(); render(); provaBar(); if(!S.skipSplash) maker(splash); cookieBar(); gaLoad();
+S.links=readLinks(); S.challenge=readChallenge(); render(); provaBar(); if(!S.skipSplash) brandSplash(); cookieBar(); gaLoad();
 if(S._keepScroll){ const sc=$('#view .screen'); if(sc) sc.scrollTop=S._keepScroll; requestAnimationFrame(()=>{ const s2=$('#view .screen'); if(s2) s2.scrollTop=S._keepScroll; }); }
 { const first = S.links.gift?'regal' : S.links.league?'lgjoin' : S.challenge?'repte' : null;
   if(first){ if(S.skipSplash) setTimeout(()=>{ if(S.tab!=='joc'&&!S.sheet){ S.sheet=first; renderSheet(); } }, 350); else S.firstSheet=first; } }
