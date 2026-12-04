@@ -3328,7 +3328,7 @@ function render(){ const ph=$('#phone'); const vkey=S.tab+'|'+S.lvGroup, osc=$('
   renderSheet(); }
 setInterval(()=>{ if(S.tab==='joc'&&S.game&&!S.game.pauseAt) updateHUD(); },500);
 
-// marca Anur Mahjong (mateixos traços que lib/ui/brand.dart de l'app): la X, MAHJONG, ANUR i «la parella» en jade
+// marca Anur Mahjong (mateixos traços que lib/ui/brand.dart de l'app): la X, MAHJONG, ANUR i «la parella» en jade. Sempre MAHJONG a dalt i ANUR a sota.
 const MAKER_SHARDS=[[112,147,376,329,376,455],[112,147,376,455,344,476,180,388],[912,147,648,329,648,455],[912,147,648,455,680,476,844,388],
   [112,877,376,695,376,569],[112,877,376,569,344,548,180,636],[912,877,648,695,648,569],[912,877,648,569,680,548,844,636]];
 const BRAND_NAME='ANUR', BRAND_GAME='MAHJONG';
@@ -3346,7 +3346,7 @@ function bPair(cx,cy,w,h,col,sw){ const k=Math.min(w/34,h/22), ox=cx-17*k, oy=cy
 const brandXSVG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true">${xShards(s/1024)}</svg>`;
 const brandPairSVG=(w,h,sw)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${bPair(w/2,h/2,w,h,'currentColor',sw)}</svg>`;
 function brandHeaderSVG(){ const wa=bTextW(BRAND_NAME,8,5), wg=bTextW(BRAND_GAME,15,7), W=Math.ceil(Math.max(wa,wg))+4, H=32;
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="bjade">${bWord(BRAND_NAME,W/2,1,8,5,'currentColor',6)}</g>${bWord(BRAND_GAME,W/2,16,15,7,'currentColor',7)}</svg>`; }
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${bWord(BRAND_GAME,W/2,1,15,7,'currentColor',7)}<g class="bjade">${bWord(BRAND_NAME,W/2,23,8,5,'currentColor',6)}</g></svg>`; }
 function brandLockupSVG(){ return `<svg viewBox="0 0 440 560" role="img" aria-label="${BRAND_NAME} ${BRAND_GAME}"><g transform="translate(145 95)">${xShards(150/1024)}</g>${bWord(BRAND_GAME,220,295,26,13,'#FFFFFF',7)}${bWord(BRAND_NAME,220,352,13,12,'#6CC4A1',6)}${bPair(220,435,78,48,'#6CC4A1',2.6)}</svg>`; }
 // pantalla d'inici: una sola, negra; 2,0 s quieta i 0,8 s de fosa en què la marca creix un 5 %. Tocar-la la salta.
 function brandSplash(){ const d=document.createElement('div'); d.className='bsplash'+(reduced?' still':''); d.innerHTML=brandLockupSVG();
