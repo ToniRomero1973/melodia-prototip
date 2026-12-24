@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anur Mahjong</title>
+<meta name="theme-color" content="#1c1b1a">
+<meta property="og:title" content="Anur Mahjong">
+<meta property="og:description" content="Aparella fitxes iguals i buida el tauler, nivell a nivell.">
+<meta property="og:image" content="https://toniromero1973.github.io/melodia-prototip/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Schibsted+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* La pàgina dels enllaços compartits d'Anur Mahjong: obre l'app, ensenya el codi i diu com instal·lar-la.
+   És la mateixa a tots els jocs; només canvien les dades de G. Aquí no hi ha codi del joc. */
+:root{color-scheme:dark;--bg:#1c1b1a;--card:#262422;--ink:#ece7e0;--mute:#a39d95;--line:#3a3631;--cream:#f4eedf;--creamInk:#1a1917;--acc:#6cc4a1}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;padding:28px 18px calc(28px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;text-align:center}
+.lockup{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:22px}
+.lockup img{width:64px;height:64px;border-radius:16px;margin-bottom:12px}
+.lockup .name{font:400 26px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.24em;padding-left:.24em}
+.lockup .anur{font:600 12px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.42em;padding-left:.42em;color:var(--acc);margin-top:6px}
+.card{background:var(--card);border-radius:22px;padding:24px 20px 20px}
+.tag{font:800 11.5px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.16em;color:var(--acc);margin:0 0 10px}
+h1{font:900 28px/1.12 Fraunces,Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
+.what{color:var(--mute);margin:0 0 18px;overflow-wrap:anywhere}
+.stat{background:var(--bg);border-radius:14px;padding:12px 8px;margin:0 0 18px}
+.stat b{display:block;font:900 28px/1.1 Fraunces,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.stat small{display:block;font:800 11px/1.6 "Schibsted Grotesk",sans-serif;letter-spacing:.12em;color:var(--mute)}
+a.btn,button{display:block;width:100%;font:800 17px/1.1 "Schibsted Grotesk",sans-serif;border-radius:14px;padding:17px 16px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a.btn{background:var(--cream);color:var(--creamInk);border:0}
+a.alt,button{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0 14px}
+.how{color:var(--mute);font-size:14px;margin:0 0 10px}
+.code{font:800 26px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;padding:14px 8px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);user-select:all}
+.get{margin-top:22px}
+.get h2{font:800 15px/1.3 "Schibsted Grotesk",sans-serif;margin:0}
+.get p{color:var(--mute);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="lockup"><img src="icon.png" alt="" width="64" height="64"><div class="name">MAHJONG</div><div class="anur">ANUR</div></div>
+  <div class="card" id="card"></div>
+  <div class="get" id="get"></div>
+</main>
+<script>
+const G = {"name":"Mahjong","scheme":"melodia","pkg":"cat.melodia.melodia","tf":"https://testflight.apple.com/join/WukBz2nW","apk":"https://github.com/ToniRomero1973/melodia-prototip/releases/latest/download/melodia.apk","join":["Entra amb un codi","Entra con un código","Join with a code"],"desc":["Aparella fitxes iguals i buida el tauler, nivell a nivell.","Empareja fichas iguales y vacía el tablero, nivel a nivel.","Match identical tiles and clear the board, level by level."]};
+const T = {
+  'Lliga': ['Liga', 'League'], 'Repte': ['Reto', 'Challenge'], 'Regal': ['Regalo', 'Gift'],
+  'T’han convidat a una lliga': ['Te han invitado a una liga', 'You’re invited to a league'],
+  'La lliga es diu «{0}».': ['La liga se llama «{0}».', 'The league is called “{0}”.'],
+  'Cada dia, a veure qui fa més punts.': ['Cada día, a ver quién hace más puntos.', 'Every day, see who scores most.'],
+  'Entra a la lliga': ['Entra en la liga', 'Join the league'],
+  '{0} et repta': ['{0} te reta', '{0} challenges you'],
+  'T’han reptat': ['Te han retado', 'You’ve been challenged'],
+  'La mateixa partida per a tots dos. A veure qui la fa millor.': ['La misma partida para los dos. A ver quién la hace mejor.', 'The same game for both of you. See who does better.'],
+  'punts per superar': ['puntos que superar', 'points to beat'], 'temps per superar': ['tiempo que superar', 'time to beat'],
+  'Obre l’app i juga': ['Abre la app y juega', 'Open the app and play'],
+  '{0} t’ha fet un regal': ['{0} te ha hecho un regalo', '{0} sent you a gift'],
+  'T’han fet un regal': ['Te han hecho un regalo', 'You’ve got a gift'],
+  'Obre l’app': ['Abre la app', 'Open the app'],
+  'Copia el codi': ['Copia el código', 'Copy the code'], 'Copia l’enllaç': ['Copia el enlace', 'Copy the link'], 'Copiat!': ['¡Copiado!', 'Copied!'],
+  'Si no s’obre: a l’app, ves a Classificació, toca «{0}» i escriu aquest codi.': ['Si no se abre: en la app, ve a Clasificación, toca «{0}» y escribe este código.', 'If it doesn’t open: in the app, go to Leaderboard, tap “{0}” and type this code.'],
+  'Si no s’obre: instal·la l’app i torna a tocar l’enllaç que t’han enviat.': ['Si no se abre: instala la app y vuelve a tocar el enlace que te han enviado.', 'If it doesn’t open: install the app and tap the link you were sent again.'],
+  'Copia l’enllaç. A l’app, busca «Tens un codi?» als reptes i enganxa-l’hi.': ['Copia el enlace. En la app, busca «¿Tienes un código?» en los retos y pégalo ahí.', 'Copy the link. In the app, find “Have a code?” under challenges and paste it there.'],
+  'Aquest enllaç no funciona': ['Este enlace no funciona', 'This link doesn’t work'],
+  'Demana que te’l tornin a enviar.': ['Pide que te lo vuelvan a enviar.', 'Ask them to send it again.'],
+  'Encara no tens l’app?': ['¿Aún no tienes la app?', 'Don’t have the app yet?'],
+  'Instal·la-la a l’iPhone': ['Instálala en el iPhone', 'Install it on iPhone'],
+  'Instal·la-la a l’Android': ['Instálala en Android', 'Install it on Android'],
+  'És una versió de proves. A l’iPhone s’instal·la amb TestFlight, l’app de proves d’Apple.': ['Es una versión de pruebas. En el iPhone se instala con TestFlight, la app de pruebas de Apple.', 'It’s a test version. On iPhone it installs with TestFlight, Apple’s testing app.'],
+  'És una versió de proves. Es baixa un fitxer APK i, en obrir-lo, l’Android et demana permís per instal·lar-lo.': ['Es una versión de pruebas. Se descarga un archivo APK y, al abrirlo, Android te pide permiso para instalarlo.', 'It’s a test version. You download an APK file and, when you open it, Android asks for permission to install it.'],
+};
+const lang = (navigator.language || 'ca').slice(0, 2).toLowerCase();
+const li = lang === 'es' || lang === 'gl' || lang === 'eu' ? 0 : lang === 'ca' ? -1 : 1;
+document.documentElement.lang = li === 0 ? 'es' : li === 1 ? 'en' : 'ca';
+const L = (s, ...a) => (li < 0 ? s : (T[s] || [s, s])[li]).replace(/\{(\d)\}/g, (_, i) => a[+i]);
+const P = (a) => a[li + 1]; // [català, castellà, anglès]
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const cut = (s, n) => Array.from(String(s || '').replace(/\s+/g, ' ').trim()).slice(0, n).join('');
+const fmt = (n) => n.toLocaleString(li === 1 ? 'en' : li === 0 ? 'es' : 'ca');
+const fmtTime = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+const q = new URLSearchParams(location.search);
+const card = document.getElementById('card');
+const ua = navigator.userAgent, android = /android/i.test(ua);
+const ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+/// Obre l'app: a iOS amb l'esquema; a Android amb un «intent» que, si no hi ha l'app, torna aquí amb app=0.
+function opener(path) {
+  const u = new URL(location.href);
+  u.searchParams.set('app', '0');
+  const open = android ? `intent://${path}#Intent;scheme=${G.scheme};package=${G.pkg};S.browser_fallback_url=${encodeURIComponent(u.toString())};end` : `${G.scheme}://${path}`;
+  // una sola prova sola en obrir la pàgina, i només al mòbil
+  if ((android || ios) && q.get('app') !== '0') setTimeout(() => { location.href = open; }, 350);
+  return open;
+}
+
+function copyBtn(text, label) {
+  const b = document.getElementById('copy');
+  b.textContent = label;
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(text); b.textContent = L('Copiat!'); setTimeout(() => (b.textContent = label), 1800); } catch (_) {}
+  };
+}
+
+function show({ tag, h1, what, stat, open, btn, how, code, copy }) {
+  card.innerHTML = (tag ? `<p class="tag">${esc(tag.toUpperCase())}</p>` : '') + `<h1>${esc(h1)}</h1><p class="what">${esc(what)}</p>`
+    + (stat ? `<div class="stat"><b>${esc(stat[0])}</b><small>${esc(stat[1].toUpperCase())}</small></div>` : '')
+    + (open ? `<a class="btn" id="open" href="${esc(open)}">${esc(btn)}</a>` : '')
+    + (how ? `${open ? '<hr>' : ''}<p class="how">${esc(how)}</p>` : '')
+    + (code ? `<div class="code">${esc(code)}</div>` : '') + (copy ? '<button id="copy" type="button"></button>' : '');
+  if (copy) copyBtn(copy[0], copy[1]);
+}
+const bad = (tag) => show({ tag, h1: L('Aquest enllaç no funciona'), what: L('Demana que te’l tornin a enviar.') });
+// els codis: 6 lletres, sense I ni O (com normalizeCode a les apps)
+const codeOf = (s) => { const c = (s || '').replace(/[\s-]/g, '').toUpperCase(); return /^[A-HJ-NP-Z]{6}$/.test(c) ? c : null; };
+const RETRY = () => L('Si no s’obre: instal·la l’app i torna a tocar l’enllaç que t’han enviat.');
+const whoTitle = (n) => (n ? L('{0} et repta', n) : L('T’han reptat'));
+const SAME = () => L('La mateixa partida per a tots dos. A veure qui la fa millor.');
+
+function lliga(code) {
+  show({ tag: L('Lliga'), h1: L('T’han convidat a una lliga'), what: L('Cada dia, a veure qui fa més punts.'), open: opener('lliga/' + code), btn: L('Entra a la lliga'),
+    how: L('Si no s’obre: a l’app, ves a Classificació, toca «{0}» i escriu aquest codi.', P(G.join)), code, copy: [code, L('Copia el codi')] });
+}
+/// ?unir=repte&codi=CODI · ?repte=LLAVOR&tema=T&p=PARELLES&t=SEGONS · ?lliga=NOM&tipus=T · ?regal=1&de=&msg=
+/// (lib/links.dart de l'app: melodia://obrir?… porta els mateixos paràmetres)
+function extra(u, code) {
+  const pass = (ks) => { const o = new URLSearchParams(); ks.forEach((k) => q.get(k) && o.set(k, q.get(k))); return opener('obrir?' + o.toString().replace(/\+/g, '%20')); };
+  if (u === 'repte') {
+    if (!code) return bad(L('Repte')), true;
+    show({ tag: L('Repte'), h1: L('T’han reptat'), what: SAME(), open: opener('repte/' + code), btn: L('Obre l’app i juga'), how: RETRY(), code, copy: [code, L('Copia el codi')] });
+  } else if (q.get('repte')) {
+    const p = +q.get('p'), t = +q.get('t');
+    if (!/^[\w-]{1,40}$/.test(q.get('repte')) || !q.get('tema') || !(p >= 12 && p <= 40) || !(t >= 0 && t < 36000)) return bad(L('Repte')), true;
+    show({ tag: L('Repte'), h1: L('T’han reptat'), what: SAME(), stat: [fmtTime(Math.floor(t)), L('temps per superar')], open: pass(['repte', 'tema', 'p', 't']), btn: L('Obre l’app i juga'), how: RETRY() });
+  } else if (q.get('lliga') || q.get('familia')) {
+    show({ tag: L('Lliga'), h1: L('T’han convidat a una lliga'), what: L('La lliga es diu «{0}».', cut(q.get('lliga') || q.get('familia'), 30)), open: pass(['lliga', 'familia', 'tipus', 'codi']), btn: L('Entra a la lliga'), how: RETRY() });
+  } else if (q.get('regal') === '1') {
+    const de = cut(q.get('de'), 30);
+    show({ tag: L('Regal'), h1: de ? L('{0} t’ha fet un regal', de) : L('T’han fet un regal'), what: cut(q.get('msg'), 140), open: pass(['regal', 'de', 'msg']), btn: L('Obre l’app'), how: RETRY() });
+  } else return false;
+  return true;
+}
+function home() {
+  show({ h1: 'Anur ' + G.name, what: P(G.desc) });
+}
+function route() {
+  const u = q.get('unir'), code = codeOf(q.get('codi'));
+  if (u === 'lliga') return code ? lliga(code) : bad(L('Lliga'));
+  if (typeof extra === 'function' && extra(u, code)) return;
+  home();
+}
+route();
+
+const tf = `<a class="btn alt" href="${G.tf}">${L('Instal·la-la a l’iPhone')}</a>`, apk = `<a class="btn alt" href="${G.apk}">${L('Instal·la-la a l’Android')}</a>`;
+const noteI = `<p>${L('És una versió de proves. A l’iPhone s’instal·la amb TestFlight, l’app de proves d’Apple.')}</p>`, noteA = `<p>${L('És una versió de proves. Es baixa un fitxer APK i, en obrir-lo, l’Android et demana permís per instal·lar-lo.')}</p>`;
+document.getElementById('get').innerHTML = `<h2>${L('Encara no tens l’app?')}</h2>` + (ios ? tf + noteI : android ? apk + noteA : tf + apk + noteI);
+
+// el prototip que hi havia abans aquí es desava per jugar sense connexió: se'n treu la còpia
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.filter((r) => new URL(r.scope).pathname.startsWith('/melodia-prototip/')).forEach((r) => r.unregister())).catch(() => {});
+</script>
+</body>
+</html>
